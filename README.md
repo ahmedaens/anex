@@ -1,47 +1,107 @@
-# Anex Documentation Pack — Discussed Scope
+# ANEX
 
-**Status:** Consolidated discussion draft  
-**Purpose:** Preserve the architecture and security decisions discussed so far. This is not a claim that the described system has been implemented or tested.
+**A modular security platform for infrastructure and AI systems.**
 
-## Status vocabulary
-- **Designed:** The intended architecture or decision has been discussed.
-- **Planned:** Intended for a later milestone; details may still change.
-- **Implemented:** Exists in the repository and has been verified.
-- **Tested:** Evidence exists that the implementation passed defined tests.
+Anex is an ongoing security engineering project focused on collecting, processing, analyzing, and detecting security-relevant activity across technology environments.
 
-Unless explicitly stated otherwise, content in this pack is **Designed** or **Planned**, not Implemented or Tested.
+The project is being developed incrementally, beginning with Linux security monitoring.
 
-## Contents
-- `architecture/overview.md` — product boundaries and high-level architecture.
-- `architecture/data-flow.md` — defensive event-processing flow and separate assessment/red-team flows.
-- `architecture/storage-architecture.md` — SQLite and persistence responsibilities.
-- `security/universal-security-baseline.md` — baseline for Anex protecting itself.
-- `security/authentication-authorization-isolation.md` — identity, permissions, isolation, audit and secrets.
-- `security/cryptography.md` — cryptographic roles and deployment rules.
-- `security/layer-specific-security.md` — security objectives and controls by layer.
-- `development/testing-strategy.md` — tests, fixtures and controlled simulations.
-- `development/development-workflow.md` — incremental build-and-secure workflow.
-- `development/roadmap.md` — agreed near-term sequence and deferred scope.
-- `layers/linux.md` — first implementation layer.
-- `layers/networking.md` — next layer after Linux.
-- `layers/infrastructure-cloud-ai.md` — later layer intentions and boundaries.
+## Current Development Stage
 
-## Important boundary
-Two different things must not be confused:
-1. **Anex self-security:** controls that protect Anex, its services, data, credentials and infrastructure.
-2. **Anex security capabilities:** features Anex provides to authorized customers, such as discovery, assessment and detection.
+**Linux Security Foundations**
 
-This pack primarily documents the first and the architecture that supports the second.
+The current priority is building the Linux security backend, one topic at a time.
 
-## Not finalized yet
-The following topics were identified for further design before calling the architecture complete:
-- Exact event, detection-result and finding schemas and versioning.
-- Collector lifecycle, scheduling, buffering, retry and health behavior.
-- Pipeline error handling, ordering, deduplication and rejected-event handling.
-- Detection rule format, loading, versioning and tuning.
-- Complete database schema, migrations, retention, backup and restore procedures.
-- Asset inventory model and finding/incident lifecycle.
-- Exact module interfaces and error contracts.
-- Detailed operational security and deployment acceptance criteria.
+Each security topic will have its own self-contained Python script responsible for its complete processing lifecycle:
 
-Do not treat these unresolved details as settled merely because a related topic appears in this pack.
+1. Data collection
+2. Raw data ingestion
+3. Raw data storage
+4. Data normalization
+5. Data enrichment
+6. Event creation and storage
+7. Security detection
+8. Finding generation and storage
+
+This approach keeps topic-specific logic together and avoids introducing unnecessary abstractions before they are needed.
+
+## Architecture
+
+The initial architecture follows a topic-oriented structure.
+
+```text
+src/
+└── anex/
+    └── backend/
+        └── linux/
+            ├── boot.py
+            ├── processes.py
+            ├── memory.py
+            ├── filesystem.py
+            ├── authentication.py
+            └── networking.py
+```
+
+Each script owns its respective security topic and its end-to-end processing pipeline.
+
+Shared infrastructure may be introduced when genuine reuse or maintenance requirements justify it.
+
+## Development Priorities
+
+- Linux system visibility and telemetry collection.
+- Reliable raw data ingestion and storage.
+- Topic-specific normalization and enrichment.
+- Structured security event generation.
+- Deterministic security detection.
+- Actionable security findings.
+- Testing and validation.
+- Secure implementation and least-privilege operation.
+
+## Security Principles
+
+Anex development follows these principles:
+
+- Least privilege.
+- Secure-by-design implementation.
+- Input validation.
+- Safe system interaction.
+- Reliable data handling.
+- Clear error handling.
+- Evidence-based detection.
+- Separation of authorized defensive and assessment activities.
+
+## Future Direction
+
+After establishing the Linux foundation, Anex is intended to expand into additional technology environments:
+
+- Networking
+- Infrastructure and virtualization
+- Cloud infrastructure
+- Applications
+- AI systems
+
+The broader vision includes three security domains:
+
+- Defensive Security
+- Security Assessment
+- Authorized Red Team Operations
+
+These are long-term objectives, not claims of currently implemented functionality.
+
+## Development Philosophy
+
+Anex follows an incremental engineering approach:
+
+**Build → Understand → Test → Secure → Validate → Improve**
+
+The architecture should evolve through actual implementation experience rather than premature abstraction.
+
+The initial focus is on building reliable security functionality before developing dashboards, visualization, APIs, and other user-facing operational features.
+
+## Status
+
+Anex is currently in its early development and architectural stage.
+
+The Linux security foundation is the first development milestone.
+
+
